@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeadPool Quant — Solana Survivorship-Bias Backtester &amp; Slippage Terminal</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="terminal-shell">
+    <!-- Top Quant Terminal Header -->
+    <header class="topbar">
+      <div class="brand-cluster">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="1" y="1" width="30" height="30" rx="6" fill="#0F1623" stroke="#1C273B" stroke-width="1.5" />
+            <path d="M6 21L12 14L17 17L26 9" stroke="#00E599" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M6 21L14 19L19 25L26 26" stroke="#FF4D6D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="26" cy="9" r="2.2" fill="#00E599" />
+            <circle cx="26" cy="26" r="2.2" fill="#FF4D6D" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-name">DEADPOOL QUANT</h1>
+            <span class="env-chip">SOLANA DEX EXECUTION &amp; RISK TERMINAL</span>
+          </div>
+          <p class="brand-tagline">
+            Survivorship-bias-free Solana DEX strategy backtester, dead-pool risk simulator &amp; liquidity-capped Jupiter split-order sizer.
+          </p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-provenance" class="pill-btn provenance-pill" type="button" title="Inspect CoinGecko API endpoints, cache TTL, and provenance">
+          <span class="status-dot" id="provenance-dot"></span>
+          <span id="provenance-label">SAMPLE SNAPSHOT</span>
+          <span class="pill-meta" id="provenance-count">Inspector</span>
+        </button>
+
+        <button id="btn-connect-wallet" class="pill-btn wallet-btn" type="button">
+          <span id="wallet-btn-label">Connect Phantom / Solflare</span>
+        </button>
+
+        <button id="btn-legal-modal" class="pill-btn legal-btn" type="button">
+          Terms &amp; Risk Disclosure
+        </button>
+      </div>
+    </header>
+
+    <!-- Primary Workspace Navigation -->
+    <nav class="workspace-nav" role="tablist" aria-label="Quant Engines">
+      <button class="nav-tab active" role="tab" aria-selected="true" data-tab="backtest" type="button">
+        <span class="tab-index">01</span>
+        <span>Survivorship Backtester</span>
+        <span class="tab-badge crimson" id="nav-badge-bias">+36.0% Bias</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="wallet-audit" type="button">
+        <span class="tab-index">02</span>
+        <span>Wallet Slippage &amp; MEV Auditor</span>
+        <span class="tab-badge amber" id="nav-badge-grade">Grade --</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-tab="order-sizer" type="button">
+        <span class="tab-index">03</span>
+        <span>RWA Spread &amp; Clip Order Sizer</span>
+        <span class="tab-badge emerald" id="nav-badge-clips">v0 Tx Ready</span>
+      </button>
+    </nav>
+
+    <main class="workspace-main">
+      <!-- ==================== TAB 1: BACKTESTER ==================== -->
+      <section id="panel-backtest" class="tab-panel active" role="tabpanel">
+        <div class="panel-card control-ribbon">
+          <div class="controls-grid">
+            <label class="field-group">
+              <span class="field-label">Strategy Model</span>
+              <select id="bt-strategy" class="input-control">
+                <option value="liquidity_breakout">Liquidity Breakout</option>
+                <option value="mean_reversion_pullback">Mean-Reversion Pullback</option>
+                <option value="holder_velocity_accumulation">Holder-Velocity Accumulation</option>
+              </select>
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Candle Timeframe</span>
+              <select id="bt-timeframe" class="input-control">
+                <option value="day" selected>Daily (1D)</option>
+                <option value="hour">Hourly (1H)</option>
+              </select>
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Clip Size (USD)</span>
+              <input id="bt-trade-size" class="input-control num" type="number" min="100" max="250000" step="250" value="2500" />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Pool Fee (25–100 bps)</span>
+              <input id="bt-fee-bps" class="input-control num" type="number" min="25" max="100" step="5" value="30" />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Initial Capital (USD)</span>
+              <input id="bt-capital" class="input-control num" type="number" min="1000" max="10000000" step="1000" value="25000" />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Pre-Trade Authority Gate</span>
+              <select id="bt-auth-gate" class="input-control">
+                <option value="true" selected>Enforced (Mint/Freeze/Top-10)</option>
+                <option value="false">Disabled (Compare Raw)</option>
+              </select>
+            </label>
+
+            <div class="field-group action-group">
+              <span class="field-label">Simulate Cohort</span>
+              <button id="btn-run-backtest" class="primary-btn" type="button">Run Backtest</button>
+            </div>
+          </div>
+
+          <div class="disclaimer-banner" role="note">
+            <span class="disclaimer-tag">MODEL COMPUTATION</span>
+            <span>Backtest, slippage &amp; risk metrics are computed by DeadPool Quant — not CoinGecko fields. Paper/simulation analysis only; not financial advice.</span>
+          </div>
+        </div>
+
+        <!-- Backtest KPI Summary -->
+        <div class="kpi-grid four-col" id="bt-kpis"></div>
+
+        <!-- Backtest Equity + Drawdown SVG Chart -->
+        <div class="panel-card chart-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Equity &amp; Underwater Drawdown: Naive Survivor Illusion vs. DeadPool Net Reality</h2>
+              <p class="card-subtitle">
+                Shaded crimson gap exposes ex-post survivorship bias, dead-pool LP rugs, x·y=k slippage impact, and round-trip DEX fees.
+              </p>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><i class="swatch emerald-dashed"></i>Naive Survivor-Only</span>
+              <span class="legend-item"><i class="swatch sky-solid"></i>DeadPool Risk-Gated</span>
+              <span class="legend-item"><i class="swatch crimson-solid"></i>DeadPool Net Reality</span>
+            </div>
+          </div>
+
+          <div id="bt-chart-container" class="svg-chart-wrap"></div>
+
+          <div class="card-footer-attribution">
+            <span class="disclaimer-inline">Backtest, slippage &amp; risk metrics are computed by DeadPool Quant — not CoinGecko fields. Paper/simulation analysis only; not financial advice.</span>
+            <div class="cg-badges" data-cg-badges></div>
+          </div>
+        </div>
+
+        <!-- Formula Inspector Cards -->
+        <div class="formulas-grid" id="bt-formulas"></div>
+
+        <!-- Cohort Health + Trade Audit Tables -->
+        <div class="split-two-col">
+          <div class="panel-card table-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Pool Cohort Survivorship &amp; Authority Audit</h2>
+                <p class="card-subtitle">Solana Megafilter (<code>checks=good_gt_score</code>) + Dead-Pool Trap Cohort</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Pair / DEX</th>
+                    <th>Status</th>
+                    <th class="num">GT Score</th>
+                    <th>Mint / Freeze</th>
+                    <th class="num">Top-10%</th>
+                    <th class="num">Reserve Start → End</th>
+                  </tr>
+                </thead>
+                <tbody id="bt-cohort-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card table-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Per-Pool Trade &amp; Rug Execution Log</h2>
+                <p class="card-subtitle">Exact entry/exit AMM impact, round-trip fee, and gate actions</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID / Pair</th>
+                    <th class="num">Gross PnL</th>
+                    <th class="num">Slippage (In/Out)</th>
+                    <th class="num">Fee USD</th>
+                    <th class="num">Net PnL</th>
+                    <th>Gate / Exit Outcome</th>
+                  </tr>
+                </thead>
+                <tbody id="bt-trades-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: WALLET AUDITOR ==================== -->
+      <section id="panel-wallet-audit" class="tab-panel" role="tabpanel">
+        <div class="panel-card control-ribbon">
+          <div class="presets-bar">
+            <span class="field-label">Trader Presets:</span>
+            <div id="wa-presets-row" class="preset-chips"></div>
+          </div>
+
+          <div class="controls-grid wallet-controls">
+            <label class="field-group span-2">
+              <span class="field-label">Solana Base58 Wallet Address</span>
+              <input id="wa-address" class="input-control mono" type="text" placeholder="Paste base58 Solana public key..." value="7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU" />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Max Acceptable Slippage (bps)</span>
+              <input id="wa-max-bps" class="input-control num" type="number" min="5" max="1000" step="5" value="50" />
+            </label>
+
+            <div class="field-group action-group">
+              <span class="field-label">Execution Forensics</span>
+              <button id="btn-run-wallet-audit" class="primary-btn" type="button">Audit Wallet Swaps</button>
+            </div>
+          </div>
+
+          <div class="disclaimer-banner" role="note">
+            <span class="disclaimer-tag">MODEL COMPUTATION</span>
+            <span>Backtest, slippage &amp; risk metrics are computed by DeadPool Quant — not CoinGecko fields. Paper/simulation analysis only; not financial advice.</span>
+          </div>
+        </div>
+
+        <div class="kpi-grid four-col" id="wa-kpis"></div>
+
+        <div class="panel-card chart-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Swap-Level Execution Drift vs. 1m Candle Mid &amp; AMM Curve Estimate</h2>
+              <p class="card-subtitle">
+                Compares realized fill price against contemporaneous minute OHLCV mid-price to isolate hidden slippage &amp; MEV sandwich extraction.
+              </p>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><i class="swatch crimson-solid"></i>Sandwich Suspect</span>
+              <span class="legend-item"><i class="swatch amber-solid"></i>Thin-Pool Impact</span>
+              <span class="legend-item"><i class="swatch emerald-solid"></i>Clean / Price Improved</span>
+            </div>
+          </div>
+
+          <div id="wa-chart-container" class="svg-chart-wrap"></div>
+
+          <div class="card-footer-attribution">
+            <span class="disclaimer-inline">Backtest, slippage &amp; risk metrics are computed by DeadPool Quant — not CoinGecko fields. Paper/simulation analysis only; not financial advice.</span>
+            <div class="cg-badges" data-cg-badges></div>
+          </div>
+        </div>
+
+        <div class="formulas-grid" id="wa-formulas"></div>
+
+        <div class="panel-card table-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Swap Execution &amp; MEV Bleed Forensics Ledger</h2>
+              <p class="card-subtitle">Sign-adjusted adverse drift against 1-minute candle mid (open + close) / 2</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time / Pair</th>
+                  <th>Side / DEX</th>
+                  <th class="num">Volume USD</th>
+                  <th class="num">Fill vs. Mid</th>
+                  <th class="num">Adverse Drift</th>
+                  <th class="num">AMM Est</th>
+                  <th class="num">MEV Gap</th>
+                  <th class="num">Bleed USD</th>
+                  <th>Diagnostic Flag</th>
+                </tr>
+              </thead>
+              <tbody id="wa-swaps-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: RWA SPREAD & ORDER SIZER ==================== -->
+      <section id="panel-order-sizer" class="tab-panel" role="tabpanel">
+        <div class="panel-card control-ribbon">
+          <div class="presets-bar">
+            <span class="field-label">Token / RWA Presets:</span>
+            <div id="os-presets-row" class="preset-chips"></div>
+          </div>
+
+          <div class="controls-grid sizer-controls">
+            <label class="field-group">
+              <span class="field-label">Token Symbol or Solana Mint</span>
+              <input id="os-token" class="input-control mono" type="text" value="NVDAx" />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Order Notional (USD)</span>
+              <input id="os-order-usd" class="input-control num" type="number" min="50" max="5000000" step="500" value="35000" />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Max Slippage Cap (bps)</span>
+              <input id="os-max-bps" class="input-control num" type="number" min="5" max="500" step="5" value="35" />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">NYSE Market Regime</span>
+              <select id="os-session" class="input-control">
+                <option value="auto" selected>Live NY ET Clock</option>
+                <option value="nyse_open">Simulate NYSE Regular Hours</option>
+                <option value="nyse_after_hours">Simulate Off-Hours / Weekend</option>
+              </select>
+            </label>
+
+            <div class="field-group action-group">
+              <span class="field-label">Route &amp; Simulate</span>
+              <button id="btn-run-order-sizer" class="primary-btn" type="button">Compute Split &amp; Simulate</button>
+            </div>
+          </div>
+
+          <div class="disclaimer-banner" role="note">
+            <span class="disclaimer-tag">MODEL COMPUTATION</span>
+            <span>Backtest, slippage &amp; risk metrics are computed by DeadPool Quant — not CoinGecko fields. Paper/simulation analysis only; not financial advice.</span>
+          </div>
+        </div>
+
+        <!-- RWA Spread Banner / Card -->
+        <div id="os-rwa-panel" class="panel-card rwa-panel"></div>
+
+        <!-- Single-Shot vs Split-Clip KPIs -->
+        <div class="kpi-grid four-col" id="os-kpis"></div>
+
+        <!-- SVG Venue Depth & Clip Impact Chart -->
+        <div class="panel-card chart-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Single-Shot Impact Spike vs. Liquidity-Capped Split Clips</h2>
+              <p class="card-subtitle">
+                Routes optimal clip sizes across Raydium CLMM, Orca Whirlpool, and Meteora DLMM reserves strictly beneath the slippage ceiling.
+              </p>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><i class="swatch crimson-solid"></i>Single-Shot Impact (bps)</span>
+              <span class="legend-item"><i class="swatch emerald-solid"></i>Split Clip Impact (bps)</span>
+              <span class="legend-item"><i class="swatch amber-dashed"></i>Max Slippage Cap</span>
+            </div>
+          </div>
+
+          <div id="os-chart-container" class="svg-chart-wrap"></div>
+
+          <div class="card-footer-attribution">
+            <span class="disclaimer-inline">Backtest, slippage &amp; risk metrics are computed by DeadPool Quant — not CoinGecko fields. Paper/simulation analysis only; not financial advice.</span>
+            <div class="cg-badges" data-cg-badges></div>
+          </div>
+        </div>
+
+        <div class="formulas-grid" id="os-formulas"></div>
+
+        <!-- Split Schedule + Solana VersionedTransaction Blueprint -->
+        <div class="split-two-col">
+          <div class="panel-card table-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Multi-DEX Split-Clip Execution Schedule</h2>
+                <p class="card-subtitle" id="os-venues-summary">Raydium / Orca / Meteora reserve caps</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Clip</th>
+                    <th>Venue / Pool</th>
+                    <th class="num">Clip USD</th>
+                    <th class="num">Reserve USD</th>
+                    <th class="num">Est Impact</th>
+                    <th class="num">Fee + Saved</th>
+                  </tr>
+                </thead>
+                <tbody id="os-clips-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card tx-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Solana VersionedTransaction (v0) &amp; simulateTransaction</h2>
+                <p class="card-subtitle">Clip 1 wire-serialized base64 message (0x80 header, ComputeBudget + SPL Memo)</p>
+              </div>
+              <div class="tx-actions">
+                <button id="btn-copy-tx" class="secondary-btn" type="button">Copy Base64</button>
+                <button id="btn-sign-tx" class="secondary-btn emerald-outline" type="button">Sign Clip 1 (Wallet)</button>
+              </div>
+            </div>
+            <div id="os-tx-inspector" class="tx-inspector"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Mandatory Attribution & Compliance Footer (>= 11px legible font) -->
+    <footer class="terminal-footer">
+      <div class="footer-left">
+        <div class="cg-badges" data-cg-badges></div>
+        <p class="footer-disclaimer">
+          Backtest, slippage &amp; risk metrics are computed by DeadPool Quant — not CoinGecko fields. Paper/simulation analysis only; not financial advice.
+        </p>
+      </div>
+      <div class="footer-right">
+        <span class="footer-policy-chip">Cache TTL &lt; 24h (TOS §6)</span>
+        <span class="footer-policy-chip">No Raw Proxy (TOS §4.1.6)</span>
+        <button id="btn-footer-legal" class="footer-link-btn" type="button">Terms, Privacy &amp; Risk Disclosure (TOS §7)</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-over Drawer: Data Provenance & API Inspector -->
+  <aside id="provenance-drawer" class="drawer hidden" aria-hidden="true" aria-label="Data Provenance & API Inspector">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h2>Data Provenance &amp; API Inspector</h2>
+          <p>Live CoinGecko Pro/Demo vs. sample-snapshot telemetry &amp; TOS §6 TTL cache status</p>
+        </div>
+        <button class="icon-close-btn" type="button" data-close-drawer aria-label="Close inspector">✕</button>
+      </div>
+      <div id="provenance-body" class="drawer-body"></div>
+    </div>
+  </aside>
+
+  <!-- Modal: Terms, Privacy & Risk Disclosure (TOS §7) -->
+  <div id="legal-modal" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="modal-backdrop" data-close-legal></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="legal-modal-title">Terms, Privacy &amp; Risk Disclosure</h2>
+        <button class="icon-close-btn" type="button" data-close-legal aria-label="Close legal modal">✕</button>
+      </div>
+      <div id="legal-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

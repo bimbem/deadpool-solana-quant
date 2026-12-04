@@ -1,0 +1,16 @@
+{
+  "name": "deadpool-solana-quant",
+  "version": "1.0.0",
+  "description": "Survivorship-bias-free Solana DEX strategy backtester, dead-pool risk simulator, and wallet swap slippage auditor with liquidity-capped Jupiter split-order sizing.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node src/dev-server.ts",
+    "test": "node --test test/*.test.ts",
+    "dev": "wrangler dev --config wrangler.jsonc",
+    "deploy:dry-run": "wrangler deploy --dry-run --outdir dist --config wrangler.jsonc"
+  }
+}

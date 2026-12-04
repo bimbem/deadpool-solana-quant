@@ -1,0 +1,14 @@
+# Secrets & local env
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Build & tool outputs
+dist/
+.wrangler/
+node_modules/
+coverage/
+*.log
+.DS_Store
