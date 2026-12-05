@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#080C14"/>
+  <rect x="24" y="24" width="1152" height="627" rx="18" fill="#080C14" stroke="#1C273B" stroke-width="2"/>
+  <rect x="48" y="48" width="240" height="30" rx="15" fill="#0F1623" stroke="#00E599" stroke-width="1.2"/>
+  <text x="66" y="68" fill="#00E599" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">WALLET EXECUTION FORENSICS</text>
+  <text x="48" y="114" fill="#E2E8F0" font-family="Georgia, system-ui, sans-serif" font-size="30" font-weight="700">Contemporaneous 1m OHLCV Midpoint vs. Swap Fill Audit</text>
+  <text x="48" y="144" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Cross-references /onchain/networks/solana/wallets/{address}/trades against 1-minute pool OHLCV & reserve depth</text>
+  
+      <g transform="translate(48, 168)">
+        <rect width="260" height="104" rx="12" fill="#0F1623" stroke="#1C273B" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">SWAPS AUDITED</text>
+        <text x="20" y="72" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">24 Fills</text>
+        <text x="20" y="92" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Solana DEX execution history</text>
+      </g>
+
+      <g transform="translate(328, 168)">
+        <rect width="260" height="104" rx="12" fill="#0F1623" stroke="#1C273B" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">TOTAL SLIPPAGE BLEED</text>
+        <text x="20" y="72" fill="#FF4D6D" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">$1,482.60</text>
+        <text x="20" y="92" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Adverse fill vs 1m OHLCV mid</text>
+      </g>
+
+      <g transform="translate(608, 168)">
+        <rect width="260" height="104" rx="12" fill="#0F1623" stroke="#1C273B" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">EXCESS MEV / SANDWICH</text>
+        <text x="20" y="72" fill="#F59E0B" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">$619.40</text>
+        <text x="20" y="92" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Above pure x*y=k curve impact</text>
+      </g>
+
+      <g transform="translate(888, 168)">
+        <rect width="260" height="104" rx="12" fill="#0F1623" stroke="#1C273B" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">EXECUTION GRADE</text>
+        <text x="20" y="72" fill="#00E599" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">B-</text>
+        <text x="20" y="92" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Split-clip sizing recommended</text>
+      </g>
+  <text x="48" y="322" fill="#FF4D6D" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="0.06em">VERIFIED SOLANA × COINGECKO TELEMETRY</text>
+  
+      <g transform="translate(48, 344)">
+        <rect width="1104" height="48" rx="8" fill="#0F1623" stroke="#1C273B" stroke-width="1"/>
+        <text x="20" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">Swap 18,500 USDC -> WIF</text>
+        <text x="340" y="30" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">Single clip in $410k pool · 1m mid $2.841</text>
+        <text x="720" y="30" fill="#FF4D6D" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">-112.4 bps</text>
+        <text x="940" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="13">Bleed: -$207.94</text>
+      </g>
+
+      <g transform="translate(48, 402)">
+        <rect width="1104" height="48" rx="8" fill="#0F1623" stroke="#1C273B" stroke-width="1"/>
+        <text x="20" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">Swap 45 SOL -> JUP</text>
+        <text x="340" y="30" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">Routed Orca + Raydium · 1m mid $1.142</text>
+        <text x="720" y="30" fill="#00E599" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">-14.8 bps</text>
+        <text x="940" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="13">Bleed: -$14.20</text>
+      </g>
+
+      <g transform="translate(48, 460)">
+        <rect width="1104" height="48" rx="8" fill="#0F1623" stroke="#1C273B" stroke-width="1"/>
+        <text x="20" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">Swap 12,000 USDC -> NVDAx</text>
+        <text x="340" y="30" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">Weekend off-hours RWA spread widening</text>
+        <text x="720" y="30" fill="#F59E0B" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">-86.0 bps</text>
+        <text x="940" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="13">Bleed: -$103.20</text>
+      </g>
+  <line x1="48" y1="594" x2="1152" y2="594" stroke="#1C273B" stroke-width="1"/>
+  <text x="48" y="624" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="12">Computed by DeadPool Quant — not CoinGecko fields. Paper/simulation forensics only.</text>
+  <text x="835" y="624" fill="#00E599" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Powered by Coingecko API · GeckoTerminal</text>
+</svg>

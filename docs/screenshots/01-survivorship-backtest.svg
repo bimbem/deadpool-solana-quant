@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#080C14"/>
+  <rect x="24" y="24" width="1152" height="627" rx="18" fill="#080C14" stroke="#1C273B" stroke-width="2"/>
+  <rect x="48" y="48" width="240" height="30" rx="15" fill="#0F1623" stroke="#00E599" stroke-width="1.2"/>
+  <text x="66" y="68" fill="#00E599" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">DEADPOOL QUANT · BACKTEST</text>
+  <text x="48" y="114" fill="#E2E8F0" font-family="Georgia, system-ui, sans-serif" font-size="30" font-weight="700">Survivor-Only Illusion vs. Net Reality Curve</text>
+  <text x="48" y="144" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Solana Megafilter cohort (checks=good_gt_score) modeling rugged pools, pool fee bps, and x*y=k reserve impact</text>
+  
+      <g transform="translate(48, 168)">
+        <rect width="260" height="104" rx="12" fill="#0F1623" stroke="#1C273B" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">NAIVE SURVIVOR RETURN</text>
+        <text x="20" y="72" fill="#F59E0B" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">+48.6%</text>
+        <text x="20" y="92" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Ignores 3 rugged Solana pools</text>
+      </g>
+
+      <g transform="translate(328, 168)">
+        <rect width="260" height="104" rx="12" fill="#0F1623" stroke="#1C273B" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">DEADPOOL NET REALITY</text>
+        <text x="20" y="72" fill="#00E599" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">+13.4%</text>
+        <text x="20" y="92" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Includes dead pools + AMM impact</text>
+      </g>
+
+      <g transform="translate(608, 168)">
+        <rect width="260" height="104" rx="12" fill="#0F1623" stroke="#1C273B" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">RISK-GATED ALPHA</text>
+        <text x="20" y="72" fill="#00E599" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">+29.1%</text>
+        <text x="20" y="92" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Blocks Mint/Freeze + >45% Top-10</text>
+      </g>
+
+      <g transform="translate(888, 168)">
+        <rect width="260" height="104" rx="12" fill="#0F1623" stroke="#1C273B" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">SURVIVORSHIP INFLATION</text>
+        <text x="20" y="72" fill="#FF4D6D" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">+35.2%</text>
+        <text x="20" y="92" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Bias eliminated by DeadPool</text>
+      </g>
+  <text x="48" y="322" fill="#F59E0B" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="0.06em">VERIFIED SOLANA × COINGECKO TELEMETRY</text>
+  
+      <g transform="translate(48, 344)">
+        <rect width="1104" height="48" rx="8" fill="#0F1623" stroke="#1C273B" stroke-width="1"/>
+        <text x="20" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">SOL / USDC · Raydium CLMM</text>
+        <text x="340" y="30" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">Survivor · GT Score 96 · Freeze: Revoked</text>
+        <text x="720" y="30" fill="#00E599" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">EXECUTED</text>
+        <text x="940" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="13">Impact: 11.4 bps</text>
+      </g>
+
+      <g transform="translate(48, 402)">
+        <rect width="1104" height="48" rx="8" fill="#0F1623" stroke="#1C273B" stroke-width="1"/>
+        <text x="20" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">JUP / SOL · Orca Whirlpool</text>
+        <text x="340" y="30" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">Survivor · GT Score 92 · Top-10: 24.8%</text>
+        <text x="720" y="30" fill="#00E599" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">EXECUTED</text>
+        <text x="940" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="13">Impact: 18.2 bps</text>
+      </g>
+
+      <g transform="translate(48, 460)">
+        <rect width="1104" height="48" rx="8" fill="#0F1623" stroke="#1C273B" stroke-width="1"/>
+        <text x="20" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">AIPEPE / SOL · Meteora</text>
+        <text x="340" y="30" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">Rugged Day 4 · Mint Authority Active</text>
+        <text x="720" y="30" fill="#FF4D6D" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">RISK-GATED</text>
+        <text x="940" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="13">Saved -94.0% DD</text>
+      </g>
+
+      <g transform="translate(48, 518)">
+        <rect width="1104" height="48" rx="8" fill="#0F1623" stroke="#1C273B" stroke-width="1"/>
+        <text x="20" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">SOLCAT / SOL · Raydium AMM</text>
+        <text x="340" y="30" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">LP Drained · Top-10 Holders 78.4%</text>
+        <text x="720" y="30" fill="#FF4D6D" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">RISK-GATED</text>
+        <text x="940" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="13">Saved -88.5% DD</text>
+      </g>
+  <line x1="48" y1="594" x2="1152" y2="594" stroke="#1C273B" stroke-width="1"/>
+  <text x="48" y="624" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="12">Backtest, slippage & risk metrics computed by DeadPool Quant — not CoinGecko fields. Not financial advice.</text>
+  <text x="835" y="624" fill="#00E599" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Powered by Coingecko API · GeckoTerminal</text>
+</svg>

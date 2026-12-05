@@ -58,3 +58,34 @@ npm run deploy:dry-run
 > **Compliance & Disclaimer:** All backtest, slippage & risk metrics are computed by DeadPool Quant — not CoinGecko fields. Paper/simulation analysis only; not financial advice. No raw `/api/cg/*` proxy is exposed.
 >
 > Powered by Coingecko API (https://www.coingecko.com/en/api) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)
+
+---
+
+## How Coingecko API is used
+
+DeadPool Quant integrates CoinGecko API data across every stage of its quantitative pipeline via a server-side caching layer (`< 24h` TTL per CoinGecko API TOS §6, zero raw `/api/cg/*` pass-through per §4.1.6):
+
+- **`GET /onchain/pools/megafilter`** (`networks=solana&checks=good_gt_score` — never `no_honeypot`, which is unsupported on Solana): Constructs multi-DEX Solana pool cohorts across Raydium, Orca, and Meteora.
+- **`GET /onchain/networks/solana/pools/{pool}/ohlcv/{timeframe}`**: Drives historical candle simulation across both surviving and collapsed/dead pools, plus 1-minute midpoint benchmarking for wallet swap forensics.
+- **`GET /onchain/networks/solana/tokens/{address}/info` & `/top_holders` & `/holders_chart`**: Powers the Risk-Gated backtest filter (`mint_authority`, `freeze_authority`, `gt_score`, and top-10 holder concentration velocity).
+- **`GET /onchain/networks/solana/wallets/{address}/trades` & `/onchain/wallets/{address}/pnl?networks=solana`**: Retrieves real trader swap fills and realized/unrealized PnL to quantify hidden slippage and excess MEV bleed.
+- **`GET /rwas/{id}`, `/rwas/{id}/tickers`, & `/onchain/networks/solana/tokens/{address}?include=top_pools`**: Compares tokenized stock DEX liquidity on Solana between NYSE regular hours and off-hours/weekends, and supplies real `reserve_in_usd` pool depth for analytical split-clip sizing.
+
+## How Solana is used
+
+- **Browser Wallet Integration (`window.solana` — Phantom / Solflare):** Traders connect their Solana wallet in 1 click to audit their own swap execution history or sign split-clip rebalance transactions.
+- **Pure-TS Solana v0 `VersionedTransaction` Wire Serializer (`src/core/solana.ts`):** Encodes RFC-compliant Base58 public keys, `compact-u16` arrays, and `0x80`-prefixed v0 `MessageV0` wire transactions (`ComputeBudgetProgram` + `SPL Memo` order-audit tag, plus live Jupiter v6 `/quote` integration when reachable).
+- **Live Solana JSON-RPC `simulateTransaction` Verification:** Every sized order clip is preflight-simulated against `SOLANA_RPC_URL` (with deterministic offline wire-format verification fallback) before wallet signing.
+
+---
+
+## Screenshots
+
+### Survivorship-Bias-Free DEX Backtester
+![DeadPool Quant — Survivor-Only vs DeadPool Net Reality Equity Curves](docs/screenshots/01-survivorship-backtest.svg)
+
+### Wallet Execution & MEV Slippage Forensics
+![DeadPool Quant — Solana Wallet Swap Slippage & MEV Bleed Auditor](docs/screenshots/02-wallet-slippage-audit.svg)
+
+### RWA Session Spread & Solana v0 Split-Clip Builder
+![DeadPool Quant — Liquidity-Capped Order Sizer & Solana VersionedTransaction Simulation](docs/screenshots/03-rwa-split-clip-sizer.svg)

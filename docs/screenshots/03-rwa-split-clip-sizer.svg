@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#080C14"/>
+  <rect x="24" y="24" width="1152" height="627" rx="18" fill="#080C14" stroke="#1C273B" stroke-width="2"/>
+  <rect x="48" y="48" width="240" height="30" rx="15" fill="#0F1623" stroke="#00E599" stroke-width="1.2"/>
+  <text x="66" y="68" fill="#00E599" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">SOLANA v0 ORDER SIZER</text>
+  <text x="48" y="114" fill="#E2E8F0" font-family="Georgia, system-ui, sans-serif" font-size="30" font-weight="700">Liquidity-Capped Split-Clip Plan & RPC Simulation</text>
+  <text x="48" y="144" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Solves max clip USD for <= 35 bps impact across Raydium/Orca/Meteora and builds v0 VersionedTransaction</text>
+  
+      <g transform="translate(48, 168)">
+        <rect width="260" height="104" rx="12" fill="#0F1623" stroke="#1C273B" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">TARGET ORDER</text>
+        <text x="20" y="72" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">$25,000</text>
+        <text x="20" y="92" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Max slippage cap: 35 bps</text>
+      </g>
+
+      <g transform="translate(328, 168)">
+        <rect width="260" height="104" rx="12" fill="#0F1623" stroke="#1C273B" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">OPTIMAL SPLIT PLAN</text>
+        <text x="20" y="72" fill="#00E599" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">4 Clips</text>
+        <text x="20" y="92" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">$6,250/clip across top 3 pools</text>
+      </g>
+
+      <g transform="translate(608, 168)">
+        <rect width="260" height="104" rx="12" fill="#0F1623" stroke="#1C273B" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">RWA NYSE vs DEX SPREAD</text>
+        <text x="20" y="72" fill="#F59E0B" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">19.4 bps</text>
+        <text x="20" y="92" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">Regular session vs 68 bps wknd</text>
+      </g>
+
+      <g transform="translate(888, 168)">
+        <rect width="260" height="104" rx="12" fill="#0F1623" stroke="#1C273B" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">SOLANA RPC SIMULATE</text>
+        <text x="20" y="72" fill="#00E599" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">PASSED</text>
+        <text x="20" y="92" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11">v0 wire 0x80 · 0 err · Phantom ready</text>
+      </g>
+  <text x="48" y="322" fill="#38BDF8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="0.06em">VERIFIED SOLANA × COINGECKO TELEMETRY</text>
+  
+      <g transform="translate(48, 344)">
+        <rect width="1104" height="48" rx="8" fill="#0F1623" stroke="#1C273B" stroke-width="1"/>
+        <text x="20" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">Clip #1 · Raydium CLMM</text>
+        <text x="340" y="30" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">$9,500 USD · Est. impact 24.1 bps</text>
+        <text x="720" y="30" fill="#00E599" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">v0 WIRE READY</text>
+        <text x="940" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="13">CU: 148,200</text>
+      </g>
+
+      <g transform="translate(48, 402)">
+        <rect width="1104" height="48" rx="8" fill="#0F1623" stroke="#1C273B" stroke-width="1"/>
+        <text x="20" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">Clip #2 · Orca Whirlpool</text>
+        <text x="340" y="30" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">$8,000 USD · Est. impact 26.8 bps</text>
+        <text x="720" y="30" fill="#00E599" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">v0 WIRE READY</text>
+        <text x="940" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="13">CU: 142,600</text>
+      </g>
+
+      <g transform="translate(48, 460)">
+        <rect width="1104" height="48" rx="8" fill="#0F1623" stroke="#1C273B" stroke-width="1"/>
+        <text x="20" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">Clip #3 · Meteora DLMM</text>
+        <text x="340" y="30" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="14">$7,500 USD · Est. impact 29.0 bps</text>
+        <text x="720" y="30" fill="#00E599" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">v0 WIRE READY</text>
+        <text x="940" y="30" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="13">CU: 151,000</text>
+      </g>
+  <line x1="48" y1="594" x2="1152" y2="594" stroke="#1C273B" stroke-width="1"/>
+  <text x="48" y="624" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="12">Solana VersionedTransaction (0x80) verified via simulateTransaction · Powered by Coingecko API</text>
+  <text x="835" y="624" fill="#00E599" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Powered by Coingecko API · GeckoTerminal</text>
+</svg>
