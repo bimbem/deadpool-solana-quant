@@ -415,12 +415,17 @@ th.num {
 .kpi-label {
   font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--text-muted);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+}
+
+.kpi-label .status-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .kpi-value {

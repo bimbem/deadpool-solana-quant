@@ -417,15 +417,27 @@ export async function runWalletAudit(
     ]);
     traces.push(tradesRes.trace, pnlRes.trace);
 
+    const hasLiveTrades =
+      tradesRes.ok && Array.isArray(tradesRes.data?.data) && tradesRes.data.data.length > 0;
+
     if (pnlRes.ok && pnlRes.data) {
-      const attrs = pnlRes.data.data?.attributes ?? pnlRes.data;
-      const rPnl = Number(attrs.total_realized_pnl_usd);
-      const uPnl = Number(attrs.total_unrealized_pnl_usd);
-      if (Number.isFinite(rPnl)) realizedPnlUsd = rPnl;
-      if (Number.isFinite(uPnl)) unrealizedPnlUsd = uPnl;
+      const attrs = (pnlRes.data.data?.attributes ?? pnlRes.data) as Record<string, unknown>;
+      const rawR =
+        attrs.total_realized_pnl_usd ?? attrs.realized_pnl_usd ?? attrs.realized_profit_usd;
+      const rawU =
+        attrs.total_unrealized_pnl_usd ?? attrs.unrealized_pnl_usd ?? attrs.unrealized_profit_usd;
+      const rPnl = rawR !== null && rawR !== undefined && rawR !== '' ? Number(rawR) : NaN;
+      const uPnl = rawU !== null && rawU !== undefined && rawU !== '' ? Number(rawU) : NaN;
+      const nonZeroLivePnl =
+        (Number.isFinite(rPnl) && Math.abs(rPnl) > 0) ||
+        (Number.isFinite(uPnl) && Math.abs(uPnl) > 0);
+      if (nonZeroLivePnl || hasLiveTrades) {
+        if (Number.isFinite(rPnl)) realizedPnlUsd = rPnl;
+        if (Number.isFinite(uPnl)) unrealizedPnlUsd = uPnl;
+      }
     }
 
-    if (tradesRes.ok && Array.isArray(tradesRes.data?.data) && tradesRes.data.data.length > 0) {
+    if (hasLiveTrades) {
       const rawTrades = tradesRes.data.data.slice(0, 12);
       const uniquePools = Array.from(
         new Set(
@@ -567,8 +579,11 @@ export async function runWalletAudit(
     totalVolumeUsd > 0 ? roundTo(weightedBpsSum / totalVolumeUsd, 2) : 0;
   const bleedToVolumePct =
     totalVolumeUsd > 0 ? roundTo((totalHiddenBleedUsd / totalVolumeUsd) * 100, 3) : 0;
-  const pnlDenom = Math.max(100, Math.abs(realizedPnlUsd) + totalHiddenBleedUsd);
-  const bleedImpactOnPnlPct = roundTo((totalHiddenBleedUsd / pnlDenom) * 100, 2);
+  const absTotalPnl = Math.abs(realizedPnlUsd) + Math.abs(unrealizedPnlUsd);
+  const bleedImpactOnPnlPct =
+    absTotalPnl >= 1
+      ? roundTo((totalHiddenBleedUsd / (Math.abs(realizedPnlUsd) + totalHiddenBleedUsd)) * 100, 2)
+      : 0;
   const grade = gradeWalletExecution(weightedAvgSlippageBps, sandwichSuspectCount, swaps.length);
 
   const formulas: FormulaCard[] = [

@@ -501,9 +501,13 @@ function renderWalletAudit(data) {
       <div class="kpi-sub">Worst single swap: ${s.worstSwapBps.toFixed(1)} bps</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label"><span>Realized / Unrealized PnL</span><span class="status-pill sky">Bleed Impact</span></div>
+      <div class="kpi-label"><span>Realized PnL</span><span class="status-pill sky">PnL Drag</span></div>
       <div class="kpi-value ${s.realizedPnlUsd >= 0 ? 'emerald' : 'crimson'}">${fmtSignedUsd(s.realizedPnlUsd)}</div>
-      <div class="kpi-sub">Unrealized ${fmtSignedUsd(s.unrealizedPnlUsd)} · Bleed ${s.bleedImpactOnPnlPct.toFixed(1)}% of PnL</div>
+      <div class="kpi-sub">${
+        Math.abs(s.realizedPnlUsd) < 1 && Math.abs(s.unrealizedPnlUsd) < 1
+          ? `Unindexed PnL · Bleed ${s.bleedToVolumePct.toFixed(2)}% of vol`
+          : `Unrealized ${fmtSignedUsd(s.unrealizedPnlUsd)} · Bleed ${s.bleedImpactOnPnlPct.toFixed(1)}% of PnL`
+      }</div>
     </div>
   `;
 
