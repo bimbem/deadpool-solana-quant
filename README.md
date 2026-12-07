@@ -1,5 +1,7 @@
 # DeadPool Quant (`deadpool-solana-quant`)
 
+**Live App:** https://deadpool-solana-quant.pinnaclefi-app.workers.dev
+
 **Survivorship-bias-free Solana DEX strategy backtester, dead-pool risk simulator, and wallet swap slippage auditor with liquidity-capped Jupiter split-order sizing.**
 
 Built for **Track 4 (Trading & Financial Markets)** of the Long Tail Solana × CoinGecko API Hackathon with **zero npm runtime dependencies** — running identically on **Node v24+ native TypeScript** (`npm start`) and **Cloudflare Workers** (`wrangler dev` / `wrangler deploy`).
